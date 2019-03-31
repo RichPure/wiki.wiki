@@ -3,6 +3,7 @@
   docker pull java
   docker images
   docker ps 所有正在运行的容器
+  docker ps -a 所有运行过的容器
   docker run -it java java -version (it交互模式) docker run 里面的命令结束了,container就结束了
 
   docker run [OPTIONS] IMAGE[:TAG] [COMMAND] [ARG...]
