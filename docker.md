@@ -1,5 +1,5 @@
 1.docker基础命令
-  docker search java__
+  docker search java
   docker pull java
   docker images
   docker ps 所有正在运行的容器
@@ -25,3 +25,7 @@
     docker exec -it myjava /bin/bash 进入正在运行的镜像中
 
 ***
+2.制作镜像.
+    docker commit <container> [repo:tag]
+          docker bb523946d1d5 myjava
+  
