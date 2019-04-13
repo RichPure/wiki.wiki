@@ -1,5 +1,5 @@
 1.docker基础命令
-  docker search java
+  docker search java\
   docker pull java
   docker images
   docker ps 所有正在运行的容器
