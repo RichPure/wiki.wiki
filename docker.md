@@ -15,7 +15,7 @@
     docker的容器是没有特权的,例如不能在容器中再启动一个容器。这是因为默认情况下容器是不能访问任何其它设备的。但是通 \
      过"privileged",容器就拥有了访问任何其它设备的权限。\
 \
-  docker create/start/stop/pause/unpause\
+  docker create/start/stop/pause/unpause/rm \
     docker create -it --name=myjava java java -version 仅创建，但是不运行\
     docker start myjava 运行创建的镜像\
     docker exec -it myjava /bin/bash 进入正在运行的镜像中\
@@ -23,4 +23,6 @@
 2.制作镜像\
     docker commit <container> [repo:tag]\
           docker bb523946d1d5 myjava\
-  
+    dockfile：一个用于编写docker镜像生成过程的文件\
+    通过执行命令：'docker build --tag name:tag .'就可以构建一个镜像。name是镜像的名称，tag是镜像的版本或者是标签号，不写就是lastest，注意最后有一个空格和点。\
+    dockfile有语法，其中run命令，可以将多个命令在一个run命令中完成。https://www.cnblogs.com/lighten/p/6900556.html\
