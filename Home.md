@@ -1,7 +1,7 @@
 ## Getting Started
 
-* [容器相关](https://github.com/onevcat/Kingfisher/wiki/Getting-Started-with-Kingfisher)
-    * [Install Kingfisher](https://github.com/onevcat/Kingfisher/wiki/Installation-Guide)
+* [About Docker](https://github.com/JasonWpy/wiki/wiki/Docker)
+    * [Foundations](https://github.com/JasonWpy/wiki/wiki/Docker#Foundations)
     * [Cheat Sheet](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet)
 * [API Reference](http://onevcat.github.io/Kingfisher/)
 
