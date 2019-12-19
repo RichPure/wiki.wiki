@@ -21,3 +21,14 @@ race condition, cachelocality, cache bouncing, RAII, cache miss
 这种可以利用多核的结构更加合适，多线程交换信息的方式也比多进程更多更简单，所以往往能让多核的负载更加均匀\
 不过由于cache一致性的限制，多线程reactor模型并不能获得线性于核数的扩展性\
 eactor有proactor变种，即用异步IO代替event dispatcher\
+
+## Network
+1. epoll\
+[使用精髓](https://www.cnblogs.com/fnlingnzb-learner/p/5835573.html)
+2. 端口复用\
+[SO_REUSEADDR](https://blog.csdn.net/songchuwang1868/article/details/83304578)
+端口复用最常用的用途应该是防止服务器重启时之前绑定的端口还未释放或者程序突然退出而系统没有释放端口\
+3. 优雅关闭\
+[SO_LINGER](https://blog.csdn.net/factor2000/article/details/3929816)
+4. 读写所写优先\
+[PTHREAD_RWLOCK_PREFER_WRITER_NONRECURSIVE_NP](http://blog.sina.com.cn/s/blog_a5783c7801014xd5.html)
