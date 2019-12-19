@@ -7,10 +7,10 @@
 轻量级线程(LWP)是用户线程。每个LWP都与一个特定的内核线程关联.每一个进程有一个或多个LWP，每个LWP由一个内核线程支持，即1:1线程模型\
 当下linux的pthread实现(NPTL:Native_POSIX_Thread_Library)是1:1的，1:1是指一个pthread对应一个内核级线程，phread本质上是LWP的一种实现方式\
 bthread是M:N的线程库，目的是在提高程序的并发度的同时，降低编码难度，并在核数日益增多的CPU上提供更好的scalability, cachelocality。M:N是指M个bthread会映射至N个pthread，一般M远大于N\
-判断使用同步或异步：计算qps * latency(in seconds)，如果和cpu核数是同一数量级，就用同步，否则用异步\
+判断使用同步或异步：计算qps * latency(in seconds)，如果和cpu核数是同一数量级，就用同步，否则用异步
 
 高级词汇：
-race condition, cachelocality, cache bouncing, RAII, cache miss\
+race condition, cachelocality, cache bouncing, RAII, cache miss
 
 2. 常见线程模型\
 2.1 单线程reactor\
