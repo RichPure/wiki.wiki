@@ -1,5 +1,6 @@
-[# Foundations](https://github.com/JasonWpy/wiki/wiki/Docker#Foundations)\
-1.docker 基础命令\
+## Foundations
+
+\1.docker 基础命令\
   docker search java\
   docker pull java\
   docker images\
@@ -27,3 +28,4 @@
     dockfile：一个用于编写docker镜像生成过程的文件\
     通过执行命令：'docker build --tag name:tag .'就可以构建一个镜像。name是镜像的名称，tag是镜像的版本或者是标签号，不写就是lastest，注意最后有一个空格和点。\
     dockfile有语法，其中run命令，可以将多个命令在一个run命令中完成。https://www.cnblogs.com/lighten/p/6900556.html\
+***
