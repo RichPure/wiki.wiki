@@ -1,14 +1,22 @@
-# 1一致性
-## 1.1以数据为中心的一致性模型
-     严格一致性
-     持续一致性
-     顺序一致性
-     因果一致性
-     入口一致性
-## 1.2以客户为中心的一致性
-     单调读一致性
-     单调写一致性
-     读写一致性
-     写读一致性
-# 2容错性
+## Getting Started
 
+* [容器相关](https://github.com/onevcat/Kingfisher/wiki/Getting-Started-with-Kingfisher)
+    * [Install Kingfisher](https://github.com/onevcat/Kingfisher/wiki/Installation-Guide)
+    * [Cheat Sheet](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet)
+* [API Reference](http://onevcat.github.io/Kingfisher/)
+
+## Migration Guide
+
+* [3.0 Migration Guide](https://github.com/onevcat/Kingfisher/wiki/Kingfisher-3.0-Migration-Guide)
+* [2.0 Migration Guide](https://github.com/onevcat/Kingfisher/wiki/Kingfisher-2.0-Migration-Guide)
+
+## Communication
+
+* [FAQ](https://github.com/onevcat/Kingfisher/wiki/FAQ)
+* [Ask a question](http://stackoverflow.com/search?q=kingfisher)
+* [Submit an issue](https://github.com/onevcat/Kingfisher/issues/new)
+* [Open a pull request](https://github.com/onevcat/Kingfisher/compare)
+
+## Information
+
+* [Change Log](https://github.com/onevcat/Kingfisher/blob/master/CHANGELOG.md)
