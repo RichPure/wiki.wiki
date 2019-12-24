@@ -22,6 +22,9 @@ race condition, cachelocality, cache bouncing, RAII, cache miss
 不过由于cache一致性的限制，多线程reactor模型并不能获得线性于核数的扩展性\
 eactor有proactor变种，即用异步IO代替event dispatcher\
 
+3. Memory barrier\
+
+
 ## Network
 1. epoll\
 [使用精髓](https://www.cnblogs.com/fnlingnzb-learner/p/5835573.html)
