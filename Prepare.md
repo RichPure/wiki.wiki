@@ -23,6 +23,15 @@ race condition, cachelocality, cache bouncing, RAII, cache miss
 eactor有proactor变种，即用异步IO代替event dispatcher\
 
 3. Memory barrier\
+3.1 内存乱序访问发生的两个阶段：\
+a.编译时，编译器优化导致内存乱序访问（指令重排）\
+b.运行时，多 CPU 间交互引起内存乱序访问\
+
+作用:Memory barrier能够让CPU或编译器在内存访问上有序\
+    一个Memory barrier之前的内存访问操作必定先于其之后的完成\
+3.2 Memory barrier分类\
+a.编译器barrier
+b.CPU Memory barrier
 
 
 ## Network
