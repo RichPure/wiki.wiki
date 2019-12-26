@@ -36,6 +36,9 @@ b.CPU Memory barrier
 4. C++11多线程内存模型\
 [memory_order_release](https://www.jianshu.com/p/7d237771dc94)
 
+5. 无锁数据结构\
+[CAS](https://blog.csdn.net/m0_37621078/article/details/89980205)
+
 ## Network
 1. epoll\
 [使用精髓](https://www.cnblogs.com/fnlingnzb-learner/p/5835573.html)
