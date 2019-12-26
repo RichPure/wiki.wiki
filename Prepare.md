@@ -33,6 +33,8 @@ b.运行时，多 CPU 间交互引起内存乱序访问\
 a.编译器barrier
 b.CPU Memory barrier
 
+4. C++11多线程内存模型\
+[memory_order_release](https://www.jianshu.com/p/7d237771dc94)
 
 ## Network
 1. epoll\
