@@ -38,7 +38,7 @@ b.CPU Memory barrier
 
 5. 无锁数据结构\
 [CAS/ABA](https://blog.csdn.net/m0_37621078/article/details/89980205)
-
+[无锁队列](https://blog.csdn.net/yand789/article/details/27324295)
 ## Network
 1. epoll\
 [使用精髓](https://www.cnblogs.com/fnlingnzb-learner/p/5835573.html)
