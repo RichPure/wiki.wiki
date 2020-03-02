@@ -35,6 +35,16 @@ b.CPU Memory barrier
 
 4. C++11多线程内存模型\
 [memory_order_release](https://www.jianshu.com/p/7d237771dc94)
+memory_order_relaxed	没有fencing作用\
+memory_order_consume	后面依赖此原子变量的访存指令勿重排至此条指令之前\
+memory_order_acquire	后面访存指令勿重排至此条指令之前\
+memory_order_release	前面访存指令勿重排至此条指令之后。当此条指令的结果对其他线程可见后，之前的所有指令都可见\
+memory_order_acq_rel	acquire + release语意\
+memory_order_seq_cst	acq_rel语意外加所有使用seq_cst的指令有严格地全序关系\
+
+memory_order_acquire:就是假如这一行代码后面，有对这个变量的访问，不允许编译器将那些代码重排到这一行之前。\
+memory_order_release:就是假如这一行代码前面，有对这个变量的访问，不允许编译器将那些代码冲排带这一行之后。\
+
 
 5. 无锁数据结构\
 [CAS/ABA](https://blog.csdn.net/m0_37621078/article/details/89980205)\
