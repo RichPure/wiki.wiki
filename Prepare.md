@@ -34,7 +34,7 @@ a.编译器barrier
 b.CPU Memory barrier
 
 4. C++11多线程内存模型\
-[memory_order_release](https://www.jianshu.com/p/7d237771dc94)
+[memory_order_release](https://www.jianshu.com/p/7d237771dc94)\
 memory_order_relaxed	没有fencing作用\
 memory_order_consume	后面依赖此原子变量的访存指令勿重排至此条指令之前\
 memory_order_acquire	后面访存指令勿重排至此条指令之前\
