@@ -44,8 +44,7 @@ memory_order_seq_cst	acq_rel语意外加所有使用seq_cst的指令有严格地
 
 memory_order_acquire:就是假如这一行代码后面，有访问内存的代码，不允许编译器将那些代码重排到这一行之前。\
 memory_order_release:就是假如这一行代码前面，有访问内存的代码，不允许编译器将那些代码冲排带这一行之后。\
-
-
+[Shawn](https://shawnxi.cn/blog/post/shawn/C-%E5%86%85%E5%AD%98%E6%A8%A1%E5%9E%8B-5)
 5. 无锁数据结构\
 [CAS/ABA](https://blog.csdn.net/m0_37621078/article/details/89980205)\
 [非常好的一个系列](https://www.cnblogs.com/catch/tag/lock%20free/)\
