@@ -20,4 +20,10 @@
 * 为了让程序以我们希望的顺序执行，就需要在某些关键节点上阻止 'out of order' 的发生。
 2.2 作用
 * 成对的作用在一个变量的读（Acquire）和写（Release）上
-* Release保证，这个变量被写入内存（或者L2 cache及此变量的最新值被所有核可见）后，在这个变量的write指令之前的所有指令不会因为 'out of order'，而跑到这个变量的write之后，去执行。 **_before is before_**
+* Release保证，这个变量被写入内存（或者L2 cache，总之此变量的最新值被所有核可见）后，在这个变量的write指令之前的所有指令，不会因为 'out of order'，而跑到这个变量的write指令之后，去执行。**_before is before_**
+* Acquire保证，这个变量被执行read操作时，在这个read指令之后的指令，不会因为'out of order'，而跑到这个read指令之前去执行。**_after is after_**
+* 这个被使用Acquire和Release的变量，他的read和write两个操作的同步问题，需要借用锁的概念来实现，即用lock或者原子操作
+2.3 实现  memory barrier
+_想要在这个变量的前后，保证没有'out of order'，就要在各个层次上都保证_
+* 编译器：Acquire/Release由汇编编写，可以排除编译优化，并嵌入member barrier指令；编译器对member barrier特殊处理，编译优化时保证'before is before'/'after is after'
+* CPU：以PowerPc为例，lwsync是其memory barrier指令。执行原理是，堵在cpu流水线的入口处，不让后续的指令进入流水线，知道前面已经进入流水线的指令已经执行完，并且store buffer清空。逻辑上看，一条lwsync指令，既保证了'before is before'，又保证了'after is after'
