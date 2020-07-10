@@ -38,3 +38,8 @@ _想要在这个变量的前后，保证没有'out of order'，就要在各个�
 2.5 使用
 * 不要手动使用memory barrier指令--没必要还容易错
 * 用锁或者源自变量来自动实现acquire和release操作--mutex+lock/std::atomic
+## 3. Sequentially Consistency（SC）
+* Acquire和Release不保证全局序
+* SC保证写操作全局序，同时具有Acquire/Release语音
+* 强迫'On-Chip Network'保证--写SC语义的变量，会独占片上网络，保证所有和cpu都收到新写的值，之后，在进行下一个写
+* std::atomic默认是SC的
