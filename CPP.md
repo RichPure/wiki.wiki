@@ -5,7 +5,7 @@
 * 编译器优化 指令重排(out of order)
 * 处理器 现代处理器允许指令乱序执行，以避免因指令等待资源而导致处理器处于闲置状态
 * 存储系统 Store Buffer, [MESI](https://blog.csdn.net/muxiqingyang/article/details/6615199)（缓存一致性协议)
-* On-chip Network(片上网络)
+* On-chip Network(片上网络)的传播延迟
 
 1.2 解决：
 * 如果读写指令所涉及的不是共享变量，乱序执行不会禅城坏的影响
@@ -49,3 +49,6 @@ _想要在这个变量的前后，保证没有'out of order'，就要在各个�
 * SC保证写操作全局序，同时具有Acquire/Release语音
 * 强迫'On-Chip Network'保证--写SC语义的变量，会独占片上网络，保证所有和cpu都收到新写的值，之后，在进行下一个写
 * std::atomic默认是SC的
+
+参考文献：
+[memory barrier](wowotech.net/kernel_synchronization/memory-barrier.html)
