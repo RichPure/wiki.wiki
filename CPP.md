@@ -1,9 +1,10 @@
 # Memory model
+
 ## 1. 程序的乱序执行
 1.1 原因：
 * 编译器优化 指令重排(out of order)
 * 处理器 现代处理器允许指令乱序执行，以避免因指令等待资源而导致处理器处于闲置状态
-* 存储系统 Store Buffer, MESI（缓存一致性协议）
+* 存储系统 Store Buffer, [MESI](https://blog.csdn.net/muxiqingyang/article/details/6615199)（缓存一致性协议)
 * On-chip Network(片上网络)
 
 1.2 解决：
@@ -14,19 +15,23 @@
 * SC-DRF   SC(Sequential Consistency) for  DRF(Data-Race-Free) Rrograms
     * 如果程序没有race（竞争），那么程序运行起来就好像是顺序一致性：在没有race的情况，即便是多个核在并行执行，但是跟在一个核上执行一样
     * C++11开始默认是SC-DRF（C++11之前不保证--即便没有race时是顺序一致的）
+
 ## 2. Acquire & Release
 2.1 背景
 * 由于编译器、CPU、CPU-Cache、On-chip Network各个层次的因素，导致的程序乱序执行（out of order）-- _程序不会按照像看起来的顺序那样执行_
 * 为了让程序以我们希望的顺序执行，就需要在某些关键节点上阻止 'out of order' 的发生。
+
 2.2 作用
 * 成对的作用在一个变量的读（Acquire）和写（Release）上
 * Release保证，这个变量被写入内存（或者L2 cache，总之此变量的最新值被所有核可见）后，在这个变量的write指令之前的所有指令，不会因为 'out of order'，而跑到这个变量的write指令之后，去执行。**_before is before_**
 * Acquire保证，这个变量被执行read操作时，在这个read指令之后的指令，不会因为'out of order'，而跑到这个read指令之前去执行。**_after is after_**
 * 这个被使用Acquire和Release的变量，他的read和write两个操作的同步问题，需要借用锁的概念来实现，即用lock或者原子操作
+
 2.3 实现 ---- memory barrier
 _想要在这个变量的前后，保证没有'out of order'，就要在各个层次上都保证_
 * 编译器：Acquire/Release由汇编编写，可以排除编译优化，并嵌入member barrier指令；编译器对member barrier特殊处理，编译优化时保证'before is before'/'after is after'
 * CPU：以PowerPc为例，lwsync是其memory barrier指令。执行原理是，堵在cpu流水线的入口处，不让后续的指令进入流水线，知道前面已经进入流水线的指令已经执行完，并且store buffer清空。逻辑上看，一条lwsync指令，既保证了'before is before'，又保证了'after is after'
+
 2.4 优化memory barrier
 * lwsync太狠了，前面后面的指令，都不能被优化了
 * Release仅要求前面的指令不能移动到Release的后面，并没有限制后面的不能移动到前面
@@ -35,6 +40,7 @@ _想要在这个变量的前后，保证没有'out of order'，就要在各个�
   带Acquire语义的读指令：ld.acq(称为acquire load)
   带Release语义的写指令：st.rel（称为release store）
   刚刚好满足 acquer/release，而又能进行一定程度上的编译优化
+
 2.5 使用
 * 不要手动使用memory barrier指令--没必要还容易错
 * 用锁或者源自变量来自动实现acquire和release操作--mutex+lock/std::atomic
