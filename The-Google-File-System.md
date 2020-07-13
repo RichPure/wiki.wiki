@@ -4,4 +4,21 @@
 * 中心化--保存metadata
 * thunckservers--保存数据
 
-## 2.4 中心化 master server
+## 2.4 Single Master
+* client根据固定的thunk size计算出offset，然后用filename和offset请求Master，获取文件所在的thunkserver handle和在副本文件中的位置。
+
+## 2.5 Chunk Size
+* 为固定的64MB
+* chunk被当作普通的linux文件存储
+* 只有当副本(replica)空间不够时才使用下一个chunk--Lazy space allocation
+* 大(64MB)块(chunk)的好处
+    * 减少通master的交互
+    * 减少client由于和master交互而产生的网络负载
+    * 减少metadata的个数，在master中能够存储更多metadata
+
+## 2.6 Metadata
+* 存储3中信息：1.file和chunk的空间、2.file到thunk的映射、3.每个chunk的副本的位置
+* 存储在master的内存中
+* 1和2会以log的方式存储在master本地，并将log备份到远端
+
+### 2.6.1 
