@@ -26,3 +26,6 @@
 * master可以更快速得在后台定时扫描整个系统状态
 * 在扫描过程中可以做garbage collection、失败副本重建、chunk迁移、重组以达到负载均衡和最大的磁盘利用率
 * master内存大小限制整个系统的容量----加内存
+
+### 2.6.2 Chunk Locations
+* master在每次启动时，从各个thunkserver请求获取副本对应信息
