@@ -29,3 +29,7 @@
 
 ### 2.6.2 Chunk Locations
 * master在每次启动时，从各个thunkserver请求获取副本对应信息
+
+### 2.6.3 Operation Log
+* 包含metadata的修改记录，同时也记录了并发操作的逻辑顺序
+* 设置固定大小的checkpoint，数据结构为B-tree，用于快速recover
