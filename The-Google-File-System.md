@@ -21,4 +21,7 @@
 * 存储在master的内存中
 * 1和2会以log的方式存储在master本地，并将log备份到远端
 
-### 2.6.1 
+### 2.6.1 In-Memory Data Structures
+* 内存----快
+* master可以更快速得在后台定时扫描整个系统状态
+* 在扫描过程中可以做garbage collection、失败副本重建、chunk迁移、重组以达到负载均衡和最大的磁盘利用率
