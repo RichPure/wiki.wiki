@@ -43,3 +43,10 @@
 * 主副本确定一系列变更的顺序，其他副本按照这个顺序执行更新
 * 租约可以随着文件的不断更改不断续订，默认60s超市，续订的请求附加在heartBeat中
 * client请求master获取所有副本所在的chunckserver，像所有的chunckserver提交数据，最后通知primary写入，primary确定收到的数据的写入顺序
+* 任何一个副本写入失败，client都会得到通知，client会重试
+
+### 3.2 数据流
+* 链式推送
+
+### 3.3 原子性记录append
+* 如果在任何一个副本上失败，client重试操作
