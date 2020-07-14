@@ -42,3 +42,4 @@
 * master授予其中一个副本一个租约，称为主副本(primary)
 * 主副本确定一系列变更的顺序，其他副本按照这个顺序执行更新
 * 租约可以随着文件的不断更改不断续订，默认60s超市，续订的请求附加在heartBeat中
+* client请求master获取所有副本所在的chunckserver，像所有的chunckserver提交数据，最后通知primary写入，primary确定收到的数据的写入顺序
