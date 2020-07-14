@@ -15,7 +15,7 @@
     * 减少通master的交互
     * 减少client由于和master交互而产生的网络负载
     * 减少metadata的个数，在master中能够存储更多metadata
-
+    
 ## 2.6 Metadata
 * 存储3中信息：1.file和chunk的空间、2.file到thunk的映射、3.每个chunk的副本的位置
 * 存储在master的内存中
@@ -41,3 +41,4 @@
 * 使用租约(leases)的方式，来保持一系列的变更在副本上的顺序更新
 * master授予其中一个副本一个租约，称为主副本(primary)
 * 主副本确定一系列变更的顺序，其他副本按照这个顺序执行更新
+* 租约可以随着文件的不断更改不断续订，默认60s超市，续订的请求附加在heartBeat中
