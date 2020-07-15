@@ -42,7 +42,7 @@
 * master授予其中一个副本一个租约，称为主副本(primary)
 * 主副本确定一系列变更的顺序，其他副本按照这个顺序执行更新
 * 租约可以随着文件的不断更改不断续订，默认60s超市，续订的请求附加在heartBeat中
-* client请求master获取所有副本所在的chunckserver，像所有的chunckserver提交数据，最后通知primary写入，primary确定收到的数据的写入顺序
+* client请求master获取所有副本所在的chunkserver，像所有的chunkserver提交数据，最后通知primary写入，primary确定收到的数据的写入顺序
 * 任何一个副本写入失败，client都会得到通知，client会重试
 
 ### 3.2 数据流
@@ -54,7 +54,7 @@
 ### 3.4 快照
 * 使用copy-on-write(写时拷贝技术)
 * master收到快照请求，首先收回所有租约，后续所有请求都经由master，让master有机会创建快照
-* 当快照创建完成，master收到第一个写请求时，会延迟回复client，让后通知所有持有这个副本的chunckserver，让他们就地复制那个chunck，完成快照。
+* 当快照创建完成，master收到第一个写请求时，会延迟回复client，让后通知所有持有这个副本的chunkserver，让他们就地复制那个chunk，完成快照。
 
 ## 4 master操作
 
@@ -72,22 +72,31 @@
 * 副本放置---跨机柜
 
 ### 4.3 创建 重备份 重平衡
-* chunck副本创建原因：创建副本、重新备份、重新平衡副本
-    * 1选磁盘空间利用率低的chunckserver
-    * 2创建尽量分散到不同的chunckserver上，因为创建完一般紧接着就是写操作
-    * 3一个chunck的副本分散在不同的机架上
+* chunk副本创建原因：创建副本、重新备份、重新平衡副本
+    * 1选磁盘空间利用率低的chunkserver
+    * 2创建尽量分散到不同的chunkserver上，因为创建完一般紧接着就是写操作
+    * 3一个chunk的副本分散在不同的机架上
 * 当副本书少于用户指定时就会 re-replication
-    * 一个chunckserver挂了
+    * 一个chunkserver挂了
     * 磁盘挂了
     * 提升备份数目
 * 优先级是有不同的
     * 剩余副本数越少，越高
     * 有限备份没有被删除的文件的副本
-    * 提高阻塞client的chunck的优先级
+    * 提高阻塞client的chunk的优先级
 * 过程
-    * master选择最高优先级的chunck，指示某一个chunckserver直接从现有副本中拷贝
+    * master选择最高优先级的chunk，指示某一个chunkserver直接从现有副本中拷贝
 * rebalance
     * 周期性的
     * 检查当前副本的分布，调整以达到更好的磁盘空间利用率和负载均衡
 
-### 4.4 垃圾回收
+## 4.4 垃圾回收
+### 4.4.1 机制
+* 应用删除文件，gfs不会立即删除，而是将文件重命名为一个包含时间戳的隐藏名称
+* master在进行常规扫描时，删除超过3天的隐藏文件，然后再从metadata中删除
+* 在跟master的heartbeat交互中，chunkserver上报自己的chunk集合，master返回那些metadata中不存在的，chunkserver就可以删除了
+
+## 4.5 过期副本检测
+* 通过chunk version number判断副本是否过期
+* master授权一个chunk一个新的租约，他的版本号就增加，然后通知副本更新
+* master给client返回当前chunk的主副本时，会带上版本号，client会校验这个版本号，保证访问到的数据是最新的
