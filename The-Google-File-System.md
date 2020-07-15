@@ -107,7 +107,8 @@ fast recovery and replication保障HA
 ### 5.1 High Availibility
 #### 5.1.1 Fast Recovery
 * master和chunkserver都能够在几秒钟内重启
-#### 5.5.2 Chunk Replication
+
+#### 5.1.2 Chunk Replication
 * 默认三副本
 * master 指定主副本(primary)，租约制度
 * client写所有副本，主副本指定所有写的顺序，其他副本照此执行
@@ -115,3 +116,12 @@ fast recovery and replication保障HA
 * client写失败，会重试
 * master和chunkserver有heartbeat，携带了chunkserver的副本信息，master返回哪些是无效的，chunkserver删除
 
+#### 5.1.3 Master Replication
+* master的状态进行了备份
+* master的操作日志和checkpoints被备份在多台机器上
+* 对于master的状态改变，只有同时被本地和远端备份都写入后，才认为完成
+* 当master挂掉
+    * 进程挂，立即重启
+    * 机器/磁盘挂，外部的监视程序会在一个包含master副本的机器上，启动一个新的master进程
+    * client通过一个固定的方式，通过DNS获取master
+    * master挂掉后，会有一些影子master(shadows)，来提供只读服务，会比master的内容滞后几秒 
