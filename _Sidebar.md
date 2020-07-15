@@ -1,7 +1,7 @@
 ## Subjects
 
 * [CPP](https://github.com/JasonWpy/wiki/wiki/Prepare#cpp-relevant)
-    * [Memory model]()
+    * [Memory model](https://github.com/JasonWpy/wiki/wiki/CPP)
 * [Network](https://github.com/JasonWpy/wiki/wiki/Prepare#network)
     * [Thread]()
 
