@@ -50,3 +50,8 @@
 
 ### 3.3 原子性记录append
 * 如果在任何一个副本上失败，client重试操作
+
+### 3.4 快照
+* 使用copy-on-write(写时拷贝技术)
+* master收到快照请求，首先收回所有租约，后续所有请求都经由master，让master有机会创建快照
+* 当快照创建完成，master收到第一个写请求时，会延迟回复client，让后通知所有持有这个副本的chunckserver，让他们就地复制那个chunck，完成快照。
