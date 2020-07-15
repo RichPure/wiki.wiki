@@ -90,13 +90,28 @@
     * 周期性的
     * 检查当前副本的分布，调整以达到更好的磁盘空间利用率和负载均衡
 
-## 4.4 垃圾回收
-### 4.4.1 机制
+### 4.4 垃圾回收
+#### 4.4.1 机制
 * 应用删除文件，gfs不会立即删除，而是将文件重命名为一个包含时间戳的隐藏名称
 * master在进行常规扫描时，删除超过3天的隐藏文件，然后再从metadata中删除
 * 在跟master的heartbeat交互中，chunkserver上报自己的chunk集合，master返回那些metadata中不存在的，chunkserver就可以删除了
 
-## 4.5 过期副本检测
+### 4.5 过期副本检测
 * 通过chunk version number判断副本是否过期
 * master授权一个chunk一个新的租约，他的版本号就增加，然后通知副本更新
 * master给client返回当前chunk的主副本时，会带上版本号，client会校验这个版本号，保证访问到的数据是最新的
+
+## 5 容错和诊断
+fast recovery and replication保障HA
+
+### 5.1 High Availibility
+#### 5.1.1 Fast Recovery
+* master和chunkserver都能够在几秒钟内重启
+#### 5.5.2 Chunk Replication
+* 默认三副本
+* master 指定主副本(primary)，租约制度
+* client写所有副本，主副本指定所有写的顺序，其他副本照此执行
+* chunk版本号，便于master探测是否有效
+* client写失败，会重试
+* master和chunkserver有heartbeat，携带了chunkserver的副本信息，master返回哪些是无效的，chunkserver删除
+
