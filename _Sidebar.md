@@ -16,3 +16,4 @@
 
 * [EXE](https://github.com/onevcat/Kingfisher/wiki/Installation-Guide)
 
+* [algorithm](https://github.com/JasonWpy/wiki/wiki/algorithm)
