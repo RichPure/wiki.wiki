@@ -125,3 +125,8 @@ fast recovery and replication保障HA
     * 机器/磁盘挂，外部的监视程序会在一个包含master副本的机器上，启动一个新的master进程
     * client通过一个固定的方式，通过DNS获取master
     * master挂掉后，会有一些影子master(shadows)，来提供只读服务，会比master的内容滞后几秒 
+
+### 5.2 数据完整性
+* 每一个chunkserver通过校验和(checksumming)来检测数据是否损坏
+* 每一个chunk被划分成64kb大小的快，每个快有一个32bit的校验和。存储在内存中，同用户数据分离，用log进行持久化存储
+* 如果校验和不一致，chunkserver返回错误，同时通知master，master用其他副本重新创建一份副本，最后删除又问题的
