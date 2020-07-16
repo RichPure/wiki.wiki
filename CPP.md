@@ -30,7 +30,7 @@
 2.3 实现 ---- memory barrier
 _想要在这个变量的前后，保证没有'out of order'，就要在各个层次上都保证_
 * 编译器：Acquire/Release由汇编编写，可以排除编译优化，并嵌入member barrier指令；编译器对member barrier特殊处理，编译优化时保证'before is before'/'after is after'
-* CPU：以PowerPc为例，lwsync是其memory barrier指令。执行原理是，堵在cpu流水线的入口处，不让后续的指令进入流水线，知道前面已经进入流水线的指令已经执行完，并且store buffer清空。逻辑上看，一条lwsync指令，既保证了'before is before'，又保证了'after is after'
+* CPU：以PowerPc为例，lwsync是其memory barrier指令。执行原理是，堵在cpu流水线的入口处，不让后续的指令进入流水线，直到前面已经进入流水线的指令已经执行完，并且store buffer清空。逻辑上看，一条lwsync指令，既保证了'before is before'，又保证了'after is after'
 
 2.4 优化memory barrier
 * lwsync太狠了，前面后面的指令，都不能被优化了
