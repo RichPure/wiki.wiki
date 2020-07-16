@@ -52,3 +52,5 @@ _想要在这个变量的前后，保证没有'out of order'，就要在各个�
 
 参考文献：
 [memory barrier](wowotech.net/kernel_synchronization/memory-barrier.html)
+
+## 4.Other Memory Model
