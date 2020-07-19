@@ -66,4 +66,22 @@ _想要在这个变量的前后，保证没有'out of order'，就要在各个�
 * memory_order_consume: 不建议使用，没啥好处，将来可能去掉这个
 * memory_order_relaxed
   * 想要合法使用，就需要在程序各种乱序的排列组合的情况下，保证是对的----容易漏且很难
-  * 
+
+4.3 volatile
+* volatile(java) != volatile(c++)
+* volatile 用于控制对 I/O 的访问，跟原子性和顺序没有关系
+
+## 5. Performance Evaluation（性能评估）
+5.1 x86芯片
+* 对指令本身没有out of order
+* 唯一例外：由于有store buff，导致后面的load会追上前面的store，造成乱序
+
+5.2 量化---在 x86 cpu
+* mutex 比原子变量差很多
+* atomic increase relaxed 和 atomic increase strong 没有性能差别
+* compare exchange weak 和 compare exchange strong 没有性能差别
+* 原子操作花费时间   fetch+1 : store_store : compare_exchange_store = 1 : 2 : 3
+* thread local 和 store relaxed 性能相当，thread local 略好于 store weak 主要是因为编译器优化
+* 原子操作到底比非原子操作慢多少
+  * 单线程(无冲突)，atomic increase 比 relaxed store 慢 15 倍。按照前述分析结果，atomic store strong 比 relaxed store 慢 30 倍，atomic cmpxchg 比 relaxed store 慢 45 倍
+  * 多线程(有冲突)，原子操作的执行时间随线程数线性增长，而非原子操作的执行时间不随线程数增长，所 以原子操作比非原子操作慢得越来越多。在 8 线程时，atomic increase 比 relaxed store 慢 198 倍
