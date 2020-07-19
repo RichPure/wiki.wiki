@@ -53,4 +53,17 @@ _想要在这个变量的前后，保证没有'out of order'，就要在各个�
 参考文献：
 [memory barrier](wowotech.net/kernel_synchronization/memory-barrier.html)
 
-## 4.Other Memory Model
+## 4. Other Memory Model
+4.1 各种一致性 
+* memory_order_relaxed: 用于 load 或 store，操作是原子的，但是没有顺序的保证，能够乱序执行
+* memory_order_release: 用于 store，表示 release 语义
+* memory_order_acquire: 用于 load，表示 acquire 语义
+* memory_order_acq_rel: 用于 load 或 store。对于 store，表示 release 语义;对于 load，表示 acquire 语义（例如 i++ 先取出，+1后写入）
+* memory_order_seq_cst: 用于 load 或 store，表示 SC 语义
+* memory_order_consume: 用于 load，表示 consume 语义
+
+4.2 建议
+* memory_order_consume: 不建议使用，没啥好处，将来可能去掉这个
+* memory_order_relaxed
+  * 想要合法使用，就需要在程序各种乱序的排列组合的情况下，保证是对的----容易漏且很难
+  * 
