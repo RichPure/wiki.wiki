@@ -513,3 +513,9 @@ Derive_1::Base_2
 |1|&Base_2::Base_2_fun_2|
 |2|&Derive_1::derive_1_fun_1|
 |3|&Derive_2::derive_1_fun_2|
+
+
+> [C++多态和对象的内存布局(一)](https://blog.csdn.net/yuupengsun/article/details/104136210)
+> [C++多态和对象的内存布局(二)](https://blog.csdn.net/yuupengsun/article/details/104136676)
+> [C++多态和对象的内存布局(三)](https://blog.csdn.net/yuupengsun/article/details/104181290)
+> [C++多态和对象的内存布局(四)](https://blog.csdn.net/yuupengsun/article/details/104234797)
