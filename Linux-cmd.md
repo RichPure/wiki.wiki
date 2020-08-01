@@ -7,7 +7,7 @@
 * ps -T -p pid 查看进程下所有线程的情况
 
 ### 3. gdb
-[这个很好](https://www.jianshu.com/p/16ddc09a9721)
+[这个很好](https://www.jianshu.com/p/16ddc09a9721)\
 ####3.1 gdb voip core.voip
   * bt 或 where 看堆栈信息
   * f 行号，进入堆栈具体某一行
