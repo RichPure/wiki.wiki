@@ -41,7 +41,7 @@
 * 使用租约(leases)的方式，来保持一系列的变更在副本上的顺序更新
 * master授予其中一个副本一个租约，称为主副本(primary)
 * 主副本确定一系列变更的顺序，其他副本按照这个顺序执行更新
-* 租约可以随着文件的不断更改不断续订，默认60s超市，续订的请求附加在heartBeat中
+* 租约可以随着文件的不断更改不断续订，默认60s超时，续订的请求附加在heartBeat中
 * client请求master获取所有副本所在的chunkserver，像所有的chunkserver提交数据，最后通知primary写入，primary确定收到的数据的写入顺序
 * 任何一个副本写入失败，client都会得到通知，client会重试
 
