@@ -14,4 +14,4 @@ for ( int i = 0; i < n; i++ )
 }
 ```
 ## 2. 动态规划
-* [滚动数组思想](https://leetcode-cn.com/problems/unique-paths-ii/solution/bu-tong-lu-jing-ii-by-leetcode-solution-2/)是一种常见的动态规划优化方法，
+* [滚动数组思想](https://leetcode-cn.com/problems/unique-paths-ii/solution/bu-tong-lu-jing-ii-by-leetcode-solution-2/)是一种常见的动态规划优化方法，以二维坐标作为状态，大多数都可以使用滚动数组进行优化
