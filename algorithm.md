@@ -13,3 +13,5 @@ for ( int i = 0; i < n; i++ )
     }
 }
 ```
+## 2. 动态规划
+* [滚动数组思想](https://leetcode-cn.com/problems/unique-paths-ii/solution/bu-tong-lu-jing-ii-by-leetcode-solution-2/)是一种常见的动态规划优化方法，
