@@ -13,7 +13,7 @@
         * 如果现有信息没有发现请求中的cid，向master请求cid所在的voip后，转发请求
     * 控制层服务：cluster_server
         * 包含 master(只有一个)，slave(每个网络分区一个)
-        * 集群选举master
+        * 集群选举master，新master广播自己给ap_server，slave广播新master给本网络分区的voip_server
         * 当本网络分区的slave当选为master后，网络分区选举slave
         * master接受来自voip_server的voip-cid映射通知，1记录本地log，2广播给ap_server，3写入redis，4后台同步服务同步给slave
         * master和各个voip_server保持keepalive，发现某一个voip_server挂掉后，理解将对应voip的cid均匀分发给剩余voip_server，同时通知ap_server
