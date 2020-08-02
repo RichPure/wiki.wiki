@@ -20,3 +20,4 @@
 * [EXE](https://github.com/onevcat/Kingfisher/wiki/Installation-Guide)
 
 * [algorithm](https://github.com/JasonWpy/wiki/wiki/algorithm)
+* [Plan B](https://github.com/JasonWpy/wiki/wiki/Plan-B)
