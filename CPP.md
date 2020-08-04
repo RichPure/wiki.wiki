@@ -80,7 +80,7 @@ _想要在这个变量的前后，保证没有'out of order'，就要在各个�
 * mutex 比原子变量差很多
 * atomic increase relaxed 和 atomic increase strong 没有性能差别
 * compare exchange weak 和 compare exchange strong 没有性能差别
-* 原子操作花费时间   fetch+1 : store_store : compare_exchange_store = 1 : 2 : 3
+* 原子操作花费时间   fetch+1 : store_strong : compare_exchange_store = 1 : 2 : 3
 * thread local 和 store relaxed 性能相当，thread local 略好于 store weak 主要是因为编译器优化
 * 原子操作到底比非原子操作慢多少
   * 单线程(无冲突)，atomic increase 比 relaxed store(就是单线程写指令) 慢 15 倍。按照前述分析结果，atomic store strong 比 relaxed store 慢 30 倍，atomic cmpxchg 比 relaxed store 慢 45 倍
