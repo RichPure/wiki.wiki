@@ -16,3 +16,55 @@ for ( int i = 0; i < n; i++ )
 ```
 ## 2. 动态规划
 * [滚动数组思想](https://leetcode-cn.com/problems/unique-paths-ii/solution/bu-tong-lu-jing-ii-by-leetcode-solution-2/)是一种常见的动态规划优化方法，以二维坐标作为状态，大多数都可以使用滚动数组进行优化
+
+## 3. 滑动窗口框架
+```
+/* 滑动窗口算法框架 */
+void slidingWindow(string s, string t) {
+    unordered_map<char, int> need, window;
+    for (char c : t) need[c]++;
+
+    int left = 0, right = 0;
+    int valid = 0; 
+    while (right < s.size()) {
+        // c 是将移入窗口的字符
+        char c = s[right];
+        // 右移窗口
+        right++;
+        // 进行窗口内数据的一系列更新
+        if ( need.count(c) > 0 )
+        {
+            window[c]++;
+            if ( window[c] == need[c] )
+            {
+                valid++;
+            }
+        }
+
+        /*** debug 输出的位置 ***/
+        printf("window: [%d, %d)\n", left, right);
+        /********************/
+
+        // 判断左侧窗口是否要收缩
+        while (window needs shrink) {
+            // d 是将移出窗口的字符
+            char d = s[left];
+            // 左移窗口
+            left++;
+            // 进行窗口内数据的一系列更新
+            // 只有是有效字符时，才进行窗口内数据的一系列更新
+            if ( need.count(d) > 0 )
+            {
+                //只有这个字符数目少于需要的数目时，才开始减
+                if ( window[d] == need[d] )
+                {
+                    valid--;
+                }
+                window[d]--;
+            }
+        }
+    }
+}
+```
+
+
