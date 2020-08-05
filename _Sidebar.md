@@ -1,6 +1,6 @@
 ## Subjects
 
-* [CPP](https://github.com/JasonWpy/wiki/wiki/Prepare#cpp-relevant)
+* [CPP]()
     * [Linux cmd&gdb](https://github.com/JasonWpy/wiki/wiki/Linux-cmd)
     * [cpp base](https://github.com/JasonWpy/wiki/wiki/cpp_base)
     * [Memory model](https://github.com/JasonWpy/wiki/wiki/CPP)
