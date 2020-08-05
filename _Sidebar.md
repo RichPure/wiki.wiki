@@ -3,7 +3,7 @@
 * [CPP]()
     * [Linux cmd&gdb](https://github.com/JasonWpy/wiki/wiki/Linux-cmd)
     * [cpp base](https://github.com/JasonWpy/wiki/wiki/cpp_base)
-    * [Memory model](https://github.com/JasonWpy/wiki/wiki/CPP)
+    * [Memory model](https://github.com/JasonWpy/wiki/wiki/Memory-model)
     * [Parallel data structure](https://github.com/JasonWpy/wiki/wiki/Parallel-data-structure)
 * [Network](https://github.com/JasonWpy/wiki/wiki/Prepare#network)
     * [Thread]()
