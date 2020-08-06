@@ -15,6 +15,7 @@
 
 * [Distributed System](https://github.com/JasonWpy/wiki/wiki/distributed)
     * [The Google File System](https://github.com/JasonWpy/wiki/wiki/The-Google-File-System)
+    * [MapReduce](https://github.com/JasonWpy/wiki/wiki/MapReduce)
     * [Redis](https://github.com/JasonWpy/wiki/wiki/Redis)
 
 * [Linux File System](https://github.com/JasonWpy/wiki/wiki/File-System)
