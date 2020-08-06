@@ -12,3 +12,12 @@
 * 倒排索引：
     * Map解析每个文档，输出一个 (word,doc_id)对序列
     * Reduce输入每个(word,doc_id)对，输出倒排索引(work,list(doc_id))（每个word在所有文件中的位置）
+
+## 3. 实现
+* 输入文件分成 M 个片段
+* master将选择空闲的worker分配 M 个map和 R 个reduce task
+* map task的worker，输入片段，解析key/value对集合，调用用户的map函数处理，将中间结果缓存磁盘
+* 通知master，master将中间结果信息通知reduce worker
+* reduce worker收到master通知，使用rpc调用map worker的中间结果，排序
+* reduce worker在所有中间结果上，调用用户的reduce函数处理，将最后结果append到最终输出文件上
+* 所有map task和reduce task完成后，master唤醒用户程序，完成
