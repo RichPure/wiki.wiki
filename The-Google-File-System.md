@@ -1,7 +1,7 @@
 # 论文阅读笔记
 
-[Google文件系统(上)](http://duanple.com/?p=202)
-[Google文件系统(中)](http://duanple.com/?p=201)
+[Google文件系统(上)](http://duanple.com/?p=202)\
+[Google文件系统(中)](http://duanple.com/?p=201)\
 [Google文件系统(下)](http://duanple.com/?p=200)
 
 ## 2.3 架构
