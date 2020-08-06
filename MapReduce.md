@@ -21,3 +21,20 @@
 * reduce worker收到master通知，使用rpc调用map worker的中间结果，排序
 * reduce worker在所有中间结果上，调用用户的reduce函数处理，将最后结果append到最终输出文件上
 * 所有map task和reduce task完成后，master唤醒用户程序，完成
+
+### 3.2 master数据结构
+* task：状态（空闲，处理中，完成）
+* worker和task：一个worker可能处理多个task
+
+### 3.3 容错
+* worker失败
+    * master 和 worker keepalive
+    * 失败的worker上的task被重新执行
+* master失败
+    * 结束MapReduce计算
+
+### 3.4 局部性
+* 输入数据用了GFS，尽量让task和数据在同一个机器上
+
+## 5. 性能
+* 两个测试
