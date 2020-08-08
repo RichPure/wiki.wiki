@@ -35,9 +35,10 @@
 
 ## 3. Raft
 * [动画演示](http://thesecretlivesofdata.com/raft/)
+* [好的文章]（https://www.jianshu.com/p/8e4bbe7e276c）
 * 划分成3个子问题
-    * Leader Electiong
-    * Log Replication
+    * Leader Electiong：通过延时解决livness问题
+    * Log Replication：两阶段提交
     * Safety
 * 重新定义角色
     * Leader
