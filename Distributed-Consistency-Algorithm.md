@@ -29,3 +29,7 @@
 
 * 问题：难实现，效率低（2轮rpc），活锁（livness）
     * livness：如果有两个Proposer依次提出编号递增的提案，最终会陷入死循环，没有value被选定（无法保证活性）
+
+### 2.2 Multi Paxos
+* 引入Leader：唯一的Proposer，只能有一个人提出提案----解决livness问题
+
