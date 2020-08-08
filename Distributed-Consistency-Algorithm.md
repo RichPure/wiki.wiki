@@ -43,3 +43,8 @@
     * Leader
     * Follower
     * Candidate
+
+## 4. 选主流程
+* Zookeeper：https://www.jianshu.com/p/75e48405d678
+* Redis：https://www.it610.com/article/1281233239473668096.htm
+
