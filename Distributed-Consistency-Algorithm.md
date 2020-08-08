@@ -15,7 +15,6 @@
 * 分类
     * Basic Paxos
     * Multi Paxos
-    * Fast Paxos
 
 ### 2.1 Basic Paxos
 * 角色：Proposer Acceptor Learner
