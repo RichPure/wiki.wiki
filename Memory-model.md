@@ -5,6 +5,10 @@
 * 编译器优化 指令重排(out of order)
 * 处理器 现代处理器允许指令乱序执行，以避免因指令等待资源而导致处理器处于闲置状态
 * 写缓存 Store Buffer, [MESI](https://blog.csdn.net/muxiqingyang/article/details/6615199)（缓存一致性协议)
+    * Modify：这行数据有效，数据被修改了，和内存中的数据不一致，数据只存在于本Cache中
+    * Exclusive：这行数据有效，数据和内存中的数据一致，数据只存在于本Cache中
+    * Shared：这行数据有效，数据和内存中的数据一致，数据存在于很多Cache中
+    * Lnvalid：这行数据无效
 * On-chip Network(片上网络)的传播延迟
 
 1.2 解决：
