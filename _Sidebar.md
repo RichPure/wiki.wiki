@@ -1,17 +1,17 @@
 ## Subjects
 
-* [CPP]()
+## CPP
     * [Linux cmd&gdb](https://github.com/JasonWpy/wiki/wiki/Linux-cmd)
     * [cpp base](https://github.com/JasonWpy/wiki/wiki/cpp_base)
     * [Memory model](https://github.com/JasonWpy/wiki/wiki/Memory-model)
     * [Data Structure Base](https://github.com/JasonWpy/wiki/wiki/Data-Structure-Base)
     * [Parallel data structure](https://github.com/JasonWpy/wiki/wiki/Parallel-data-structure)
-* [Network](https://github.com/JasonWpy/wiki/wiki/Prepare#network)
-    * [Thread]()
+## Network
+    * Thread
 
-* [Linux Container](https://github.com/onevcat/Kingfisher/wiki/Kingfisher-3.0-Migration-Guide)
+## Linux Container
     * [Docker](https://github.com/JasonWpy/wiki/wiki/Docker)
-    * [Kubernetes]()
+    * Kubernetes
 
 * [Distributed System](https://github.com/JasonWpy/wiki/wiki/distributed)
     * [The Google File System](https://github.com/JasonWpy/wiki/wiki/The-Google-File-System)
