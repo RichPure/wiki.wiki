@@ -4,3 +4,16 @@
 * Availability
 * Partition Tolerance
 ## 2. Paxos
+* Basic Paxos
+* Multi Paxos
+* Fast Paxos
+
+### 2.1 Basic Paxos
+* 角色
+    * Client
+    * Proposer
+    * Acceptor
+    * Learner
+* 过程，两阶段
+    * propose
+    * 
