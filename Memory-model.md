@@ -9,7 +9,7 @@
     * Exclusive：这行数据有效，数据和内存中的数据一致，数据只存在于本Cache中
     * Shared：这行数据有效，数据和内存中的数据一致，数据存在于很多Cache中
     * Invalid：这行数据无效
-    > 其他cache有数据需要先写入内存，本cache在从内存中读
+    > 本cache要读数据，需要保证其他cache有数据更改的需要先写入内存，本cache在读（cache bouncing）
     > 别的cache写了自己的数据，自己的cache要变成Invalid
 * On-chip Network(片上网络)的传播延迟
 
