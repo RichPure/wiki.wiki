@@ -42,6 +42,10 @@
 * AOF文件里面都是redis命令
 * 命令追加、文件写入、文件同步
 
+## 5. 主从复制
+* SLAVEOF让一个redis去复制另一个redis
+
+
 ## 3. Redis源码
 ### 2.1. 主循环
 * 网络IO和时间timer的事件注册进去epoll
