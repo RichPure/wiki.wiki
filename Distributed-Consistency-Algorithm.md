@@ -33,3 +33,13 @@
 ### 2.2 Multi Paxos
 * 引入Leader：唯一的Proposer，只能有一个人提出提案----解决livness问题
 
+## 3. Raft
+* [动画演示](http://thesecretlivesofdata.com/raft/)
+* 划分成3个子问题
+    * Leader Electiong
+    * Log Replication
+    * Safety
+* 重新定义角色
+    * Leader
+    * Follower
+    * Candidate
