@@ -45,6 +45,17 @@
 ## 5. 主从复制
 * SLAVEOF让一个redis去复制另一个redis
 
+## 6. 哨兵机制 Sentinel
+* Redis的HA方案：监视主Redis，主Redis下线后将其某个从Redis升级为主
+* Sentinel是一个特殊的Redis服务器，但是启动不会载入RDB/AOF
+* Sentinel通过配置监视Master，并合Master保持keepalive，Mater向Sentinel同步他的Slave
+* Sentinel向所有Master/Slave发送keepalive，超时认为这个Redis下线
+* 所有监视到Master下线的所有Sentinel，选出一个领头的Sentinel，对下线的Master执行故障转移
+
+
+
+
+
 
 ## 3. Redis源码
 ### 2.1. 主循环
