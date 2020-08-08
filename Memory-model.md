@@ -9,6 +9,7 @@
     * Exclusive：这行数据有效，数据和内存中的数据一致，数据只存在于本Cache中
     * Shared：这行数据有效，数据和内存中的数据一致，数据存在于很多Cache中
     * Lnvalid：这行数据无效
+    > 其他cache有数据需要先写入内存，别的cache在从内存中读
 * On-chip Network(片上网络)的传播延迟
 
 1.2 解决：
