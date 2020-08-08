@@ -13,7 +13,8 @@
     * [Docker](https://github.com/JasonWpy/wiki/wiki/Docker)
     * Kubernetes
 
-* [Distributed System](https://github.com/JasonWpy/wiki/wiki/distributed)
+* Distributed System
+    * [Distributed tehory](https://github.com/JasonWpy/wiki/wiki/Distributed-consistency-algorithm)
     * [The Google File System](https://github.com/JasonWpy/wiki/wiki/The-Google-File-System)
     * [MapReduce](https://github.com/JasonWpy/wiki/wiki/MapReduce)
     * [Bigtable](https://github.com/JasonWpy/wiki/wiki/Bigtable)
