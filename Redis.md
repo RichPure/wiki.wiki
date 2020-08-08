@@ -51,9 +51,12 @@
 * Sentinel通过配置监视Master，并合Master保持keepalive，Mater向Sentinel同步他的Slave
 * Sentinel向所有Master/Slave发送keepalive，超时认为这个Redis下线
 * 所有监视到Master下线的所有Sentinel，选出一个领头的Sentinel，对下线的Master执行故障转移
-
-
-
+    * 每一轮选举都有一个版本号version
+    * 发现Master下线的try_Sentinel都要求其他Sentinel将自己设置为领头
+    * Sentinel记录第一个要求自己的try_Sentinel，并拒绝后续的try_Sentinel
+    * Sentinel向try_Sentinel返回自己认为的领头Sentinel和version
+    * try_Sentinel查看所有收到的回复，如果半数以上的其他Sentinel认为自己是领头Sentinel，则选举成功
+    * 如果没有选出任何一个，那么就循环这个过程
 
 
 
