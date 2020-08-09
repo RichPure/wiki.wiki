@@ -14,6 +14,8 @@
     * 失败的话会在File_block种对应的副本位置标记失败，将重试任务放入异步队列中，将本地数据重写失败的副本
 * 读文件
     * 通过本地socket方式首先本地读
+* rebalance
+    * copy_barrel
 
 ## 3. SCST协议
 
