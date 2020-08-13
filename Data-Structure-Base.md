@@ -23,5 +23,5 @@
 ## 4. 索引
 [文章](http://blog.codinglabs.org/articles/theory-of-mysql-index.html)
 * 使用了B+树，并且把节点的大小设置为一个页空间的大小，利用了磁盘预读的特点（局部性原理）
-* 聚集索引：节点是指针
-* 非聚集索引：节点是数据
+* 聚集索引：节点是指针（MyISAM）
+* 非聚集索引：节点是数据（InnoDB）
