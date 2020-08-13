@@ -28,3 +28,4 @@
 
 * [algorithm](https://github.com/JasonWpy/wiki/wiki/algorithm)
 * [Plan B](https://github.com/JasonWpy/wiki/wiki/Always-Plan-B)
+* [ServerSan](https://github.com/JasonWpy/wiki/wiki/Server-San)
