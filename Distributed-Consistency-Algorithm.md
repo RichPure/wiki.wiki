@@ -46,6 +46,22 @@
 * 倒计时器
     * 150ms-300ms
     * 重设Timeout：收到选举请求、收到Leader的Heartbeat
+* 选主
+    * Follwer到Timeout之后变为Candidate开始选主
+    * 超过一半以上的节点确认之后，Candidate变为Leader
+    * 老Leader重新加入之后，由于版本号升级，自动成为Follwer
+* Log Replication
+    * 两阶段提交
+    * Leader将数据写本地log
+    * Leader将数据广播给Follower，Follower写入/本地log
+    * Leader收到半数以上的Follower写log成功，将数据改为'committed'
+    * Leader广播Follower，Follower将数据改为'committed'
+* Network Partition情况下进行Log Replication
+    * 若Leader处于少于半数节点的分区，则无法满足'半数以上'要求，给客户端返回失败
+    * 多于半数的分区会重新选举Leader节点，进行后续的Log Replication
+    * 分区恢复之后新的Leader成为总的Leader，自动同步新的数据
+
+
 ## 4. 选主流程
 * Zookeeper：https://www.jianshu.com/p/75e48405d678
 * Redis：https://www.it610.com/article/1281233239473668096.htm
