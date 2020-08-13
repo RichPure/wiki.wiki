@@ -39,11 +39,13 @@
     * Leader Electiong：通过延时解决livness问题
     * Log Replication：两阶段提交
     * Safety
-* 重新定义角色
+* 角色
     * Leader
     * Follower
     * Candidate
-
+* 倒计时器
+    * 150ms-300ms
+    * 重设Timeout：收到选举请求、收到Leader的Heartbeat
 ## 4. 选主流程
 * Zookeeper：https://www.jianshu.com/p/75e48405d678
 * Redis：https://www.it610.com/article/1281233239473668096.htm
