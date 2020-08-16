@@ -32,6 +32,10 @@
 ### 2.2 Multi Paxos
 * 引入Leader：唯一的Proposer，只能有一个人提出提案----解决livness问题
 
+### 2.3 Basic vs Multi
+* [讨论](https://www.zhihu.com/question/42112507)
+* 即使是用leader的方案（Multi），再选leader时还会出现活锁。
+
 ## 3. Raft
 * [动画演示](http://thesecretlivesofdata.com/raft/)
 * [好的文章]（https://www.jianshu.com/p/8e4bbe7e276c）
