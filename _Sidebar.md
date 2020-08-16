@@ -2,7 +2,7 @@
 
 * CPP
     * [Linux cmd&gdb](https://github.com/JasonWpy/wiki/wiki/Linux-cmd)
-    * [cpp base](https://github.com/JasonWpy/wiki/wiki/cpp_base)
+    * cpp base
         * [cpp memory model](https://github.com/JasonWpy/wiki/wiki/cpp-memory-model)
     * [Memory model](https://github.com/JasonWpy/wiki/wiki/Memory-model)
     * [Data Structure Base](https://github.com/JasonWpy/wiki/wiki/Data-Structure-Base)
