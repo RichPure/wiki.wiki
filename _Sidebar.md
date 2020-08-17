@@ -23,7 +23,7 @@
     * [Redis](https://github.com/JasonWpy/wiki/wiki/Redis)
 * Linux Kernel
     * [Linux Scheduler](https://github.com/JasonWpy/wiki/wiki/Linux-Kernel-Scheduler)
-    * [Linux Kernel Timer](https://github.com/JasonWpy/wiki/wiki/Linux-Kernel-Timer)
+    * [Linux System Call](https://github.com/JasonWpy/wiki/wiki/Linux-System-Call)
     * [Linux File System](https://github.com/JasonWpy/wiki/wiki/File-System)
 
 * [Project Documentation](https://github.com/JasonWpy/wiki/wiki/Project-Documentation)
