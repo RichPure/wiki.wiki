@@ -178,3 +178,20 @@ public:
     }
 };
 ```
+
+## 6. 动态规划子序列
+* 一维dp数组
+```
+int n = array.size();
+vector<int> dp = vector<int>(n);
+
+for (int i = 1; i < n; i++) {
+    for (int j = 0; j < i; j++) {
+        dp[i] = 最值(dp[i], dp[j] + ...)
+    }
+}
+```
+* 二维dp数组
+```
+
+```
