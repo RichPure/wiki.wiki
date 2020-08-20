@@ -136,3 +136,9 @@ public:
 
 ## 11. noexcept
 * 用在4个地方：1.move 构造函数 2.move 拷贝函数 3.swap 4.内存分配器的deallocate
+```
+class MyClass{
+public:
+    MyClass(MyClass&& other) noexcept { ... }
+};
+```
