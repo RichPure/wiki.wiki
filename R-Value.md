@@ -133,3 +133,6 @@ public:
 * 引用折叠（Reference Collapsing）
 * 转发引用的关键特征：有推理(有template) + 格式对(T&&)
 * 模版 enable_if
+
+## 11. noexcept
+* 用在4个地方：1.move 构造函数 2.move 拷贝函数 3.swap 4.内存分配器的deallocate
