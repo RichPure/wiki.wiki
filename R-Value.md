@@ -47,3 +47,12 @@ string& operator= (string&&str) noexcept{
 * 把一个左值变成右值
 * 然后希望编译器去修改这个最终的右值，从而达到优化的目的
 * 一个值被move之后，只能被重新赋值或者调用析构函数
+* 注意
+    * 函数参数是右值，但是在进入函数体之后，被编译器当左值使用
+    ```
+    //_val1 _val2都是string
+    explicit test(string&& value){
+        _val1 = value;         //这个地方是用的copy构造，因为函数体之内value被当作左值使用了
+        _val2 = move(value);   //此处是调用的swap，因为后续value没用了，所以再次被move之后，value真正成了右值
+    }
+    ```
