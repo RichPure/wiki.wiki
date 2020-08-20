@@ -70,3 +70,53 @@ string& operator= (string&&str) noexcept{
     int bi = move(ai); // int的‘=’就是简单赋值，这一行执行完之后，ai和bi的值都为3
     string bs = move(as); // string重载了‘=’，使用swap实现的，所以执行完这一行之后，as的值是无效的
     ```
+## 9. Move写法
+* Move构造函数的两段式写法
+```
+class Widget
+{
+private:
+    int i{0};
+    std::string s;
+    int *p{nullptr};
+
+public:
+    // Move constructor
+    explicit Widget(Widget &&other) noexcept:
+            i(std::move(other.i)),    // Phase 1: Member-wise move
+            s(std::move(other.s)),    // Phase 1: Member-wise move
+            p(std::move(other.p))     // Phase 1: Member-wise move
+    {
+        other.p = nullptr;            // Phase 2: Reset other
+    }
+};
+```
+* Move赋值运算符的四段式写法
+```
+class Widget
+{
+private:
+    int i{0};
+    std::string s;
+    int *p{nullptr};
+public:
+    // Move assignment operator
+    Widget &operator=(Widget &&other) noexcept
+    {
+        if ( this == &other )      // Phase 1: Defend self-assignment(相等就不用了)
+        {
+            return *this;
+        }
+
+        delete p;                  // Phase 2: Cleanup
+
+        i = std::move(other.i);    // Phase 3: Member-wise move
+        s = std::move(other.s);    // Phase 3: Member-wise move
+        p = std::move(other.p);    // Phase 3: Member-wise move
+
+        other.p = nullptr;         // Phase 4: Reset other
+
+        return *this;
+    }
+};
+```
