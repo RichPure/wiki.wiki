@@ -44,6 +44,7 @@ string& operator= (string&&str) noexcept{
 * std::move(x) 表达式的结果是一个xvalue
 
 ## 8. std::move
+* 其实是一个static_cast，不会改变变量中的任何东西
 * 把一个左值变成右值
 * 然后希望编译器去修改这个最终的右值，从而达到优化的目的
 * 一个值被move之后，只能被重新赋值或者调用析构函数
