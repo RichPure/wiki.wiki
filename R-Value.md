@@ -51,8 +51,14 @@ string& operator= (string&&str) noexcept{
     * 函数参数是右值，但是在进入函数体之后，被编译器当左值使用
     ```
     //_val1 _val2都是string
-    explicit test(string&& value){
+    explicit test_fun(string&& value){
         _val1 = value;         //这个地方是用的copy构造，因为函数体之内value被当作左值使用了
         _val2 = move(value);   //此处是调用的swap，因为后续value没用了，所以再次被move之后，value真正成了右值
     }
+    ```
+    * move const object
+    ```
+    const string s = "test";
+    test_fun(move(s)); // const string在move之后变成了const string&&，但是test_fun参数需要string&&，
+                       // 此时编译器认为不合适，只能把右值引用强行变成左值。用了右值引用但是没有起到move的作用，是一个错误。
     ```
