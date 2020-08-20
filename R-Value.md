@@ -59,6 +59,14 @@ string& operator= (string&&str) noexcept{
     * move const object
     ```
     const string s = "test";
-    test_fun(move(s)); // const string在move之后变成了const string&&，但是test_fun参数需要string&&，
-                       // 此时编译器认为不合适，只能把右值引用强行变成左值。用了右值引用但是没有起到move的作用，是一个错误。
+    test_fun(move(s)); // const string在move之后变成了const string&&，但是test_fun参数需要string&&
+                       // 此时编译器认为不合适，只能把右值引用强行变成左值。用了右值引用但是没有起到move的作用，是一个错误
+    ```
+    * move-from object invalid
+    ```
+    // move只是会改变变量的value catogroy，但是变成右值之后会发生什么，取决于调用函数的行为
+    int ai = 3;
+    string as = "abc";
+    int bi = move(ai); // int的‘=’就是简单赋值，这一行执行完之后，ai和bi的值都为3
+    string bs = move(as); // string重载了‘=’，使用swap实现的，所以执行完这一行之后，as的值是无效的
     ```
