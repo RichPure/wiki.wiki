@@ -135,7 +135,9 @@ public:
 * 模版 enable_if
 
 ## 11. noexcept
-* 用在4个地方：1.move 构造函数 2.move 拷贝函数 3.swap 4.内存分配器的deallocate
+* 用在4个地方：1.move 构造函数   2.move 拷贝函数   3.swap   4.内存分配器的deallocate
+* 如果一个累的上述函数用了noexcept，编译器就会在一些函数调用使用move，比如vector的push_back，就会快很多
+* 因为push_back默认是copy内存，用了move之后就快了
 ```
 class MyClass{
 public:
