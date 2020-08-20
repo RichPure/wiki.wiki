@@ -130,6 +130,7 @@ public:
 ```
 
 ## 10. 完美转发（Perfect Forwarding）
+* 解决参数排列组合的问题，保持参数从调用者传到被调用着的value category，被调用者不用写那么多不同参数的value category排列组合的函数了
 * 转发引用（Forward Reference）
 * 引用折叠（Reference Collapsing）
 * 转发引用的关键特征：有推理(有template) + 格式对(T&&)
