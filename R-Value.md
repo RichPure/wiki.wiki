@@ -47,8 +47,8 @@ string& operator= (string&&str) noexcept{
 * 把一个左值变成右值
 * 然后希望编译器去修改这个最终的右值，从而达到优化的目的
 * 一个值被move之后，只能被重新赋值或者调用析构函数
-* 注意
-    * 函数参数是右值，但是在进入函数体之后，被编译器当左值使用
+* move操作常见错误
+    * 1.函数参数是右值，但是在进入函数体之后，被编译器当左值使用
     ```
     //_val1 _val2都是string
     explicit test_fun(string&& value){
@@ -56,19 +56,26 @@ string& operator= (string&&str) noexcept{
         _val2 = move(value);   //此处是调用的swap，因为后续value没用了，所以再次被move之后，value真正成了右值
     }
     ```
-    * move const object
+    * 2.move const object
     ```
     const string s = "test";
     test_fun(move(s)); // const string在move之后变成了const string&&，但是test_fun参数需要string&&
                        // 此时编译器认为不合适，只能把右值引用强行变成左值。用了右值引用但是没有起到move的作用，是一个错误
     ```
-    * move-from object invalid
+    * 3.move-from object invalid
     ```
     // move只是会改变变量的value catogroy，但是变成右值之后会发生什么，取决于调用函数的行为
     int ai = 3;
     string as = "abc";
     int bi = move(ai); // int的‘=’就是简单赋值，这一行执行完之后，ai和bi的值都为3
     string bs = move(as); // string重载了‘=’，使用swap实现的，所以执行完这一行之后，as的值是无效的
+    ```
+    * 4.move同类型的本地返回值
+    ```
+    string foo() {
+        string s = “abc”;
+        return move(s); // RVO已经优化了，这个地方不需要move，直接返回就好
+    }
     ```
 ## 9. Move写法
 * Move构造函数的两段式写法
