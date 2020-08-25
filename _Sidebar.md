@@ -29,8 +29,8 @@
 
 * [Project Documentation](https://github.com/JasonWpy/wiki/wiki/Project-Documentation)
 
-* [EXE](https://github.com/onevcat/Kingfisher/wiki/Installation-Guide)
-
 * [algorithm](https://github.com/JasonWpy/wiki/wiki/algorithm)
 * [Plan B](https://github.com/JasonWpy/wiki/wiki/Always-Plan-B)
 * [ServerSan](https://github.com/JasonWpy/wiki/wiki/Server-San)
+
+* [例子](https://github.com/onevcat/Kingfisher/wiki/Installation-Guide)
