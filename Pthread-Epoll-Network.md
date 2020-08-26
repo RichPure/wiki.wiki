@@ -1,0 +1,24 @@
+## CPP Relevant 
+
+### 1. 内核线程 用户线程
+* M:N线程库
+    * 用户态线程和内核态线程，主要的区分就是“谁来管理”线程，用户态是用户管理，内核态是内核管理。kernel_thread
+    * 轻量级线程(LWP)是用户线程。每个LWP都与一个特定的内核线程关联.每一个进程有一个或多个LWP，每个LWP由一个内核线程支持，即1:1线程模型
+    * 当下linux的pthread实现(NPTL:Native_POSIX_Thread_Library)是1:1的，1:1是指一个pthread对应一个内核级线程，phread本质上是LWP的一种实现方式
+    * bthread是M:N的线程库，目的是在提高程序的并发度的同时，降低编码难度，并在核数日益增多的CPU上提供更好的scalability, cachelocality。M:N是指M个bthread会映射至N个pthread，一般M远大于N
+    *判断使用同步或异步：计算qps * latency(in seconds)，如果和cpu核数是同一数量级，就用同步，否则用异步
+    * 高级词汇：race condition, cachelocality, cache bouncing, RAII, cache miss
+* 读写锁写优先
+    * 不加这个标志，当有读锁没有释放是，写锁会饿死
+    * [PTHREAD_RWLOCK_PREFER_WRITER_NONRECURSIVE_NP](http://blog.sina.com.cn/s/blog_a5783c7801014xd5.html)
+
+### 2. epoll
+* [使用精髓](https://www.cnblogs.com/fnlingnzb-learner/p/5835573.html)
+
+### 3. network
+* 端口复用
+    * [SO_REUSEADDR](https://blog.csdn.net/songchuwang1868/article/details/83304578)
+    * 端口复用最常用的用途应该是防止服务器重启时之前绑定的端口还未释放或者程序突然退出而系统没有释放端口\
+* 优雅关闭
+    * [SO_LINGER](https://blog.csdn.net/factor2000/article/details/3929816)
+
