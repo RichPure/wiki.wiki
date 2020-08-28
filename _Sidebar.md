@@ -10,6 +10,8 @@
     * [Memory model](https://github.com/JasonWpy/wiki/wiki/Memory-model)
     * [Data Structure Base](https://github.com/JasonWpy/wiki/wiki/Data-Structure-Base)
     * [Parallel data structure](https://github.com/JasonWpy/wiki/wiki/Parallel-data-structure)
+    * Third Part Lib
+        * [libcurl-http2](https://github.com/JasonWpy/wiki/wiki/libcurl-http2)
 * Network
     * Thread
 
