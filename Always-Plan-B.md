@@ -4,3 +4,7 @@
 * grpc
 * [seastar](https://www.sohu.com/a/190357942_617676)
 * [TIDB](https://pingcap.com/)
+* 分布式Tracing
+  * [jaeger](https://www.cnblogs.com/chopper-poet/p/10743141.html)
+  * [Zipkin](https://www.jianshu.com/p/f177a5e2917f)
+  * [elastic](https://www.elastic.co/cn/)
