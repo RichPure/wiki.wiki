@@ -17,3 +17,13 @@
   * bt 查看运行时某一进程或者线程信息
   * info thread 查看进程所有线程
   * set scheduler-locking on 只有当前被调试线程运行
+
+### 4. grep
+* grep a or b
+  * grep '10:39:14:142205\|10:39:14:142154' request.log    会同时筛选出两个时间戳的log
+* grep -E 'pattern1|pattern2' filename    -E加正则表达式，表达式之间用|分隔
+* grep and
+  * grep -E 'pattern1.*pattern2' filename   选出有pattern1且有pattern2的，并且patter1必须在pattern2前面
+  * grep -E 'pattern1.*pattern2|pattern2.*pattern1' filename    同上，但是pattern1和pattern2的顺序可以没有要求
+* grep not
+  * grep -v 'pattern1' filename    匹配除了pattern1之外的所有内容，-v 选项用来实现反选匹配的（ invert match）
