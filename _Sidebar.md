@@ -6,6 +6,7 @@
         * [Pthread Epoll Network](https://github.com/JasonWpy/wiki/wiki/Pthread-Epoll-Network)
         * [class memory model](https://github.com/JasonWpy/wiki/wiki/cpp-memory-model)
         * [R Value](https://github.com/JasonWpy/wiki/wiki/R-Value)
+        * [Performance](https://github.com/JasonWpy/wiki/wiki/Performance)
     * [Share Memory](https://github.com/JasonWpy/wiki/wiki/share-memory)
     * [Memory model](https://github.com/JasonWpy/wiki/wiki/Memory-model)
     * [Parallel data structure](https://github.com/JasonWpy/wiki/wiki/Parallel-data-structure)
