@@ -8,7 +8,13 @@
 * [git地址](https://github.com/brendangregg/FlameGraph)
 * git clone
 * cd FlameGraph
-* perf record -F 99 -p 49829 -a -g -- sleep 60   // -p pid
-* perf script | ./stackcollapse-perf.pl > out.perf-folded
-* ./flamegraph.pl out.perf-folded > perf-kernel.svg
-* 将perf-kernel.svg托入浏览器
+* CPU
+  * perf record -F 99 -p 49829 -a -g -- sleep 60   // -p pid
+  * perf script | ./stackcollapse-perf.pl > out.perf-folded
+  * ./flamegraph.pl out.perf-folded > perf-kernel.svg
+  * 将perf-kernel.svg托入浏览器
+* Memory
+  * [安装bcc](https://github.com/iovisor/bcc/blob/master/INSTALL.md#centos---source)
+  * /usr/share/bcc/tools/stackcount -p 59320 -U c:malloc > out.stacks
+  * ./stackcollapse.pl < out.stacks | ./flamegraph.pl --color=mem --title="malloc() Flame Graph" --countname="calls" > out.svg
+  * 将out.svg托入浏览器
