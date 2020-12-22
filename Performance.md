@@ -16,5 +16,8 @@
 * Memory
   * [安装bcc](https://github.com/iovisor/bcc/blob/master/INSTALL.md#centos---source)
   * /usr/share/bcc/tools/stackcount -p 59320 -U c:malloc > out.stacks
+## 3. Valgrind 内存分析
+* https://www.valgrind.org/
+* valgrind --tool=memcheck --leak-check=full  --track-origins=yes ./test_bin
   * ./stackcollapse.pl < out.stacks | ./flamegraph.pl --color=mem --title="malloc() Flame Graph" --countname="calls" > out.svg
   * 将out.svg托入浏览器
