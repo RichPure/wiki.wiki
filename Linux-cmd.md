@@ -17,7 +17,9 @@
   * bt 查看运行时某一进程或者线程信息
   * info thread 查看进程所有线程
   * set scheduler-locking on 只有当前被调试线程运行
-
+#### 3.3 当服务莫名奇妙卡住
+  * pstack 进程id | grep 卡住处的函数
+  * 一般都是死锁问题
 ### 4. grep
 * grep a or b
   * grep '10:39:14:142205\|10:39:14:142154' request.log    会同时筛选出两个时间戳的log
