@@ -16,4 +16,4 @@
 ## 均线
 
 # 交易日记
-2021年1月
+[2021年1月](https://github.com/JasonWpy/wiki/wiki/trade_log_202101)
