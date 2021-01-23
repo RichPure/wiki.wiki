@@ -6,12 +6,15 @@
 
 ## 1月23日
 * 昨天22850行情反转之后
+![到底](https://github.com/JasonWpy/wiki/blob/master/images/transaction/2021012301.png)
 * 一路冲高至33826，之后反抽到32056
 * 二次上涨到33397，之后又反抽到32056
 * 此时我判断，前两波获利人数较多，并且第一次从32000左右冲到33826非常迅猛
 * 此时庄家需要获利，逼迫散户割肉，必然有一波强力下跌
 * 下跌过程中，在31953入场50%
+![入场](https://github.com/JasonWpy/wiki/blob/master/images/transaction/2021012301.png)
 * 当时入场，看到上涨非常迅猛，恐怕错失机会，并没有明确的价格，这一点需要思考
+![买入](https://github.com/JasonWpy/wiki/blob/master/images/transaction/2021012302.png)
 * 之后行情在31700-31900浮动，如果进一步下跌一个500----不如了，保证爆仓2w左右！！！！！
 * 同时可以考虑：
   * 关注总体盈利期的交易量 t1
