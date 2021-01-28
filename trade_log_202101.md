@@ -58,14 +58,23 @@
   * 但是上攻的力量不足，继而顺势向下，到底部积蓄力量
 ![分析](https://github.com/JasonWpy/wiki/blob/master/images/transaction/2021012604.png)
 
-# 1月27日
+# 1月26日
 * 唉，昨晚追高了，难受
 * 成本3w4，啥也不说了，这学费交的
 ![分析](https://github.com/JasonWpy/wiki/blob/master/images/transaction/2021012701.png)
 * 爆仓2w8，不知道能不能熬过这一波，总感觉我上次梦见爆仓，越来越真实了
 * 还是要止损啊，选择点位太重要了，太难了。。。。。
 
-# 1月28日
+# 1月27日
 * 差点爆仓。。
 * 平了20张
 * 这一波熬过去吧
+
+# 1月28日
+* 29573回调了，总算没爆仓
+* 后面应该会有一个摸到34000的时候，之后再去回调，所以在34567挂了个平仓
+* 但希望在这之前不要爆仓
+![分析](https://github.com/JasonWpy/wiki/blob/master/images/transaction/2021012801.png)
+![分析](https://github.com/JasonWpy/wiki/blob/master/images/transaction/2021012802.png)
+* 后市感觉会有一个逐渐企稳的过程，但是也可能会有剧烈震荡
+![分析](https://github.com/JasonWpy/wiki/blob/master/images/transaction/2021012803.png)
