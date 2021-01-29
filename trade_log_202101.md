@@ -78,3 +78,8 @@
 ![分析](https://github.com/JasonWpy/wiki/blob/master/images/transaction/2021012802.png)
 * 后市感觉会有一个逐渐企稳的过程，但是也可能会有剧烈震荡
 ![分析](https://github.com/JasonWpy/wiki/blob/master/images/transaction/2021012803.png)
+
+# 1月29日
+* 完美错过。。。。
+![分析](https://github.com/JasonWpy/wiki/blob/master/images/transaction/2021012901.png)
+
