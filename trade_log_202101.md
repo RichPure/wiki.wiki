@@ -83,3 +83,7 @@
 * 完美错过。。。。
 ![分析](https://github.com/JasonWpy/wiki/blob/master/images/transaction/2021012901.png)
 
+# 2月2日
+![分析](https://github.com/JasonWpy/wiki/blob/master/images/transaction/2021020201.png)
+![分析](https://github.com/JasonWpy/wiki/blob/master/images/transaction/2021020202.png)
+![分析](https://github.com/JasonWpy/wiki/blob/master/images/transaction/2021020203.png)
