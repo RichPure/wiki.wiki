@@ -87,3 +87,10 @@
 ![分析](https://github.com/JasonWpy/wiki/blob/master/images/transaction/2021020201.png)
 ![分析](https://github.com/JasonWpy/wiki/blob/master/images/transaction/2021020202.png)
 ![分析](https://github.com/JasonWpy/wiki/blob/master/images/transaction/2021020203.png)
+
+# 2月25日
+* 涨到5w8，回调了
+* 开始涨
+![分析](https://github.com/JasonWpy/wiki/blob/master/images/transaction/2021022501.png)
+![分析](https://github.com/JasonWpy/wiki/blob/master/images/transaction/2021022502.png)
+![分析](https://github.com/JasonWpy/wiki/blob/master/images/transaction/2021022503.png)
