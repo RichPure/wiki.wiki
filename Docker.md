@@ -20,4 +20,4 @@
    * echo "DOCKER_OPS=br0" >> /etc/default/docker
 * 容器之间互联
    * --link
-      * eg：docker run -it --name test1 --link=test2:teast2_name dormancypress/cct
+      * eg：docker run -it --name test1 --link=test2:teast2_name test_image
