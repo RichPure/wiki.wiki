@@ -1,6 +1,4 @@
-## Foundations
-
-1.docker 基础命令\
+# 1.docker 基础命令
   docker search java\
   docker pull java\
   docker images\
