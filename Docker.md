@@ -18,3 +18,6 @@
    * brctl addbr br0
    * ifconfig br0 192.168.100.1 netmask 255.255.255.0
    * echo "DOCKER_OPS=br0" >> /etc/default/docker
+* 容器之间互联
+   * --link
+      * eg：docker run -it --name test1 --link=test2:teast2_name dormancypress/cct
